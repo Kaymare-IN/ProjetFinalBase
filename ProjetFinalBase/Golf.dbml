@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="BDB56P2CKW" Class="DataClasses1DataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=424-SQL2017,5433;Initial Catalog=BDB56P2CKW;Persist Security Info=True;User ID=B56P2CKW;Trust Server Certificate=True" SettingsObjectName="ProjetFinalBase.Properties.Settings" SettingsPropertyName="BDB56P2CKWConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Abonnements" Member="Abonnements">
+    <Type Name="Abonnements">
+      <Column Name="Id" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="DateAbonnement" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="Nom" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Prenom" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Sexe" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="DateNaissance" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="NoCivique" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Rue" Type="System.String" DbType="VarChar(80) NOT NULL" CanBeNull="false" />
+      <Column Name="Ville" Type="System.String" DbType="VarChar(60) NOT NULL" CanBeNull="false" />
+      <Column Name="IdProvince" Type="System.String" DbType="Char(2) NOT NULL" CanBeNull="false" />
+      <Column Name="CodePostal" Type="System.String" DbType="Char(6) NOT NULL" CanBeNull="false" />
+      <Column Name="Telephone" Type="System.String" DbType="Char(10) NOT NULL" CanBeNull="false" />
+      <Column Name="Cellulaire" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="Courriel" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="NoTypeAbonnement" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Remarque" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="Abonnements_Dependants" Member="Dependants" ThisKey="Id" OtherKey="IdAbonnement" Type="Dependants" />
+      <Association Name="Abonnements_Depenses" Member="Depenses" ThisKey="Id" OtherKey="IdAbonnement" Type="Depenses" />
+      <Association Name="Abonnements_PartiesJouees" Member="PartiesJouees" ThisKey="Id" OtherKey="IdAbonnement" Type="PartiesJouees" />
+      <Association Name="Abonnements_Reabonnements" Member="Reabonnements" ThisKey="Id" OtherKey="IdAbonnement" Type="Reabonnements" />
+      <Association Name="TypesAbonnement_Abonnements" Member="TypesAbonnement" ThisKey="NoTypeAbonnement" OtherKey="No" Type="TypesAbonnement" IsForeignKey="true" />
+      <Association Name="Provinces_Abonnements" Member="Provinces" ThisKey="IdProvince" OtherKey="Id" Type="Provinces" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TypesAbonnement" Member="TypesAbonnement">
+    <Type Name="TypesAbonnement">
+      <Column Name="No" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(60) NOT NULL" CanBeNull="false" />
+      <Column Name="Remarque" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="TypesAbonnement_Abonnements" Member="Abonnements" ThisKey="No" OtherKey="NoTypeAbonnement" Type="Abonnements" />
+      <Association Name="TypesAbonnement_PrixDepensesAbonnements" Member="PrixDepensesAbonnements" ThisKey="No" OtherKey="NoTypeAbonnement" Type="PrixDepensesAbonnements" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Dependants" Member="Dependants">
+    <Type Name="Dependants">
+      <Column Name="Id" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Nom" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Prenom" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Sexe" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="DateNaissance" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="IdAbonnement" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Remarque" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="Abonnements_Dependants" Member="Abonnements" ThisKey="IdAbonnement" OtherKey="Id" Type="Abonnements" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Depenses" Member="Depenses">
+    <Type Name="Depenses">
+      <Column Name="No" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="IdAbonnement" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="DateDepense" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="Montant" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="NoService" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Remarque" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="Abonnements_Depenses" Member="Abonnements" ThisKey="IdAbonnement" OtherKey="Id" Type="Abonnements" IsForeignKey="true" />
+      <Association Name="Services_Depenses" Member="Services" ThisKey="NoService" OtherKey="No" Type="Services" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Employes" Member="Employes">
+    <Type Name="Employes">
+      <Column Name="No" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="MotDePasse" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Nom" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Prenom" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Sexe" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="Age" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NoCivique" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Rue" Type="System.String" DbType="VarChar(80) NOT NULL" CanBeNull="false" />
+      <Column Name="Ville" Type="System.String" DbType="VarChar(60) NOT NULL" CanBeNull="false" />
+      <Column Name="IdProvince" Type="System.String" DbType="Char(2) NOT NULL" CanBeNull="false" />
+      <Column Name="CodePostal" Type="System.String" DbType="Char(6) NOT NULL" CanBeNull="false" />
+      <Column Name="Telephone" Type="System.String" DbType="Char(10) NOT NULL" CanBeNull="false" />
+      <Column Name="Cellulaire" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="Courriel" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="SalaireHoraire" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="NoTypeEmploye" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Remarque" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="Employes_Services" Member="Services" ThisKey="No" OtherKey="NoEmploye" Type="Services" />
+      <Association Name="Provinces_Employes" Member="Provinces" ThisKey="IdProvince" OtherKey="Id" Type="Provinces" IsForeignKey="true" />
+      <Association Name="TypeEmploye_Employes" Member="TypeEmploye" ThisKey="NoTypeEmploye" OtherKey="No" Type="TypeEmploye" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PartiesJouees" Member="PartiesJouees">
+    <Type Name="PartiesJouees">
+      <Column Name="IdAbonnement" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="NoTerrain" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="DatePartie" Type="System.DateTime" DbType="Date NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Pointage" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Remarque" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="Abonnements_PartiesJouees" Member="Abonnements" ThisKey="IdAbonnement" OtherKey="Id" Type="Abonnements" IsForeignKey="true" />
+      <Association Name="Terrains_PartiesJouees" Member="Terrains" ThisKey="NoTerrain" OtherKey="No" Type="Terrains" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PrixDepensesAbonnements" Member="PrixDepensesAbonnements">
+    <Type Name="PrixDepensesAbonnements">
+      <Column Name="NoTypeAbonnement" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Annee" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Prix" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="DepensesObligatoires" Type="System.Decimal" DbType="Money NOT NULL" CanBeNull="false" />
+      <Column Name="Remarque" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="TypesAbonnement_PrixDepensesAbonnements" Member="TypesAbonnement" ThisKey="NoTypeAbonnement" OtherKey="No" Type="TypesAbonnement" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Provinces" Member="Provinces">
+    <Type Name="Provinces">
+      <Column Name="Id" Type="System.String" DbType="Char(2) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Nom" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Remarque" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="Provinces_Abonnements" Member="Abonnements" ThisKey="Id" OtherKey="IdProvince" Type="Abonnements" />
+      <Association Name="Provinces_Employes" Member="Employes" ThisKey="Id" OtherKey="IdProvince" Type="Employes" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Reabonnements" Member="Reabonnements">
+    <Type Name="Reabonnements">
+      <Column Name="IdAbonnement" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="DateRenouvellement" Type="System.DateTime" DbType="Date NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Remarque" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="Abonnements_Reabonnements" Member="Abonnements" ThisKey="IdAbonnement" OtherKey="Id" Type="Abonnements" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Services" Member="Services">
+    <Type Name="Services">
+      <Column Name="No" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TypeService" Type="System.String" DbType="VarChar(60) NOT NULL" CanBeNull="false" />
+      <Column Name="NoEmploye" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Remarque" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="Services_Depenses" Member="Depenses" ThisKey="No" OtherKey="NoService" Type="Depenses" />
+      <Association Name="Employes_Services" Member="Employes" ThisKey="NoEmploye" OtherKey="No" Type="Employes" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Terrains" Member="Terrains">
+    <Type Name="Terrains">
+      <Column Name="No" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Nom" Type="System.String" DbType="VarChar(60) NOT NULL" CanBeNull="false" />
+      <Column Name="NombreTrous" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="Remarque" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="Terrains_PartiesJouees" Member="PartiesJouees" ThisKey="No" OtherKey="NoTerrain" Type="PartiesJouees" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TypeEmploye" Member="TypeEmploye">
+    <Type Name="TypeEmploye">
+      <Column Name="No" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Remarque" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="TypeEmploye_Employes" Member="Employes" ThisKey="No" OtherKey="NoTypeEmploye" Type="Employes" />
+    </Type>
+  </Table>
+</Database>
