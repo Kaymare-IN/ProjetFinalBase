@@ -59,6 +59,24 @@
     <Compile Include="FrmConnexion.Designer.cs">
       <DependentUpon>FrmConnexion.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmEmployeAjout.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmEmployeAjout.Designer.cs">
+      <DependentUpon>FrmEmployeAjout.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmEmployeModification.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmEmployeModification.Designer.cs">
+      <DependentUpon>FrmEmployeModification.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmEmployes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmEmployes.Designer.cs">
+      <DependentUpon>FrmEmployes.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmPrincipal.cs">
       <SubType>Form</SubType>
     </Compile>

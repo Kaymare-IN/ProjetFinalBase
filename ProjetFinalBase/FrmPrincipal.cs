@@ -45,11 +45,11 @@ namespace GolfClubs
             }
         }
 
-        
+
 
         private void btnEmployes_Click(object sender, EventArgs e)
         {
-            // new FrmEmployes().ShowDialog();
+            new FrmEmployes().ShowDialog();
         }
 
         private void btnAbonnement_Click(object sender, EventArgs e)
