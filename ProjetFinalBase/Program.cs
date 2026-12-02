@@ -1,22 +1,34 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Golf.dbmlClubs;
+using System;
 using System.Windows.Forms;
 
-namespace ProjetFinalBase
+namespace GolfClubs
 {
-    internal static class Program
+    static class Program
     {
-        /// <summary>
-        /// Point d'entrée principal de l'application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FrmConnexion());
+
+            bool continuer = true;
+            while (continuer)
+            {
+                using (FrmConnexion connexion = new FrmConnexion())
+                {
+                    if (connexion.ShowDialog() != DialogResult.OK)
+                        return;   
+                }
+
+                using (FrmPrincipal menu = new FrmPrincipal())
+                {
+                    menu.ShowDialog();
+                    continuer = menu.Deconnexion;   
+                }
+
+                Session.Deconnecter();
+            }
         }
     }
 }
