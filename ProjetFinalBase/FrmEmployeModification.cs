@@ -99,7 +99,7 @@ namespace GolfClubs
                     if (false)
                     {
                         int prochainNo = db.Employes.Any() ? db.Employes.Max(x => x.No) + 1 : 1;
-                        if (prochainNo == 1) prochainNo = 2; // Le numéro 1 est réservé à l'administrateur.
+                        if (prochainNo == 1) prochainNo = 2; 
                         emp = new Employes();
                         emp.No = prochainNo;
                         emp.NoTypeEmploye = type;
@@ -113,7 +113,7 @@ namespace GolfClubs
                             MessageBox.Show("Cet employé n'existe plus.");
                             return;
                         }
-                        // Le numéro et le type d'employé ne sont pas modifiables.
+                        
                     }
                     AffecterValeurs(emp);
                     db.SubmitChanges(ConflictMode.FailOnFirstConflict);

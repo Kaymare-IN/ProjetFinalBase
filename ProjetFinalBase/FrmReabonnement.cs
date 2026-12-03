@@ -22,8 +22,6 @@ namespace GolfClubs
             ChargerAbonnes();
         }
 
-        // Abonnés dont la dernière date (abonnement ou réabonnement) n'est pas dans l'année en cours
-        // Abonnés qui n'ont ni abonnement ni réabonnement dans l'année en cours
         private void ChargerAbonnes()
         {
             int annee = DateTime.Today.Year;
@@ -65,7 +63,6 @@ namespace GolfClubs
 
             try
             {
-                // Revérifier au moment d'enregistrer (quelqu'un d'autre a pu le renouveler)
                 bool dejaRenouvele = db.Reabonnements.Any(r => r.IdAbonnement == id
                     && r.DateRenouvellement.Year == aujourdhui.Year);
                 if (dejaRenouvele)

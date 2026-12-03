@@ -74,12 +74,12 @@ namespace GolfClubs
 
         private void btnPartie_Click(object sender, EventArgs e)
         {
-            // new FrmPartie().ShowDialog();
+             new FrmInscriptionPartie().ShowDialog();
         }
 
         private void btnDepense_Click(object sender, EventArgs e)
         {
-            // new FrmDepense().ShowDialog();
+            new FrmInscriptionDepense().ShowDialog();
         }
 
         private void btnRapports_Click(object sender, EventArgs e)

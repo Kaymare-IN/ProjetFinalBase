@@ -36,6 +36,7 @@
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -77,6 +78,24 @@
     <Compile Include="FrmEmployes.Designer.cs">
       <DependentUpon>FrmEmployes.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmInformationDepense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmInformationDepense.Designer.cs">
+      <DependentUpon>FrmInformationDepense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmInscriptionDepense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmInscriptionDepense.Designer.cs">
+      <DependentUpon>FrmInscriptionDepense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmInscriptionPartie.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmInscriptionPartie.Designer.cs">
+      <DependentUpon>FrmInscriptionPartie.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmPrincipal.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -88,6 +107,9 @@
     </Compile>
     <Compile Include="FrmReabonnement.Designer.cs">
       <DependentUpon>FrmReabonnement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Golf.cs">
+      <DependentUpon>Golf.dbml</DependentUpon>
     </Compile>
     <Compile Include="Golf.designer.cs">
       <AutoGen>True</AutoGen>

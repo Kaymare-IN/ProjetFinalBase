@@ -15,15 +15,7 @@ namespace GolfClubs
         {
             string mdp = txtMdp.Text;
 
-            if (!Session.MotDePasseValide(mdp))
-            {
-                MessageBox.Show(
-                    "Le mot de passe doit contenir au moins 8 caractères, dont au moins une lettre, "
-                    + "un chiffre et un caractère spécial (ni lettre, ni chiffre).",
-                    "Mot de passe invalide", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtMdp.Focus();
-                return;
-            }
+            
 
             try
             {

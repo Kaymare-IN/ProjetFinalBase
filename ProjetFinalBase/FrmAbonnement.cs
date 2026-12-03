@@ -9,12 +9,14 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
+
+
 namespace GolfClubs
 {
     public partial class FrmAbonnement : Form
     {
         private GolfDataContext db = new GolfDataContext();
-        private int typeNo = 0;   // numéro du type d'abonnement choisi
+        private int typeNo = 0;   // numéro du type d'abonnement 
 
         public FrmAbonnement()
         {
@@ -42,7 +44,7 @@ namespace GolfClubs
             AppliquerType();
         }
 
-        //  Type d'abonnement 
+        //  type dabonnement
 
         private void cboType_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -214,73 +216,95 @@ namespace GolfClubs
         }
 
         // enregistrements
-
         private string Enregistrer()
         {
             int lien = ProchainLien();
             string nom = txtNom.Text.Trim();
-            string prefixe = Regex.Replace(nom, @"\s+", "") + lien;   
-            string idAbo = prefixe + "P";                            
+            string prefixe = Regex.Replace(nom, @"\s+", "") + lien;
+            string idAbo = prefixe + "P";
 
-            Abonnements abo = new Abonnements();
-            abo.Id = idAbo;
-            abo.DateAbonnement = DateTime.Today;
-            abo.Nom = nom;
-            abo.Prenom = txtPrenom.Text.Trim();
-            abo.Sexe = cboSexe.SelectedIndex == 0 ? 'H' : 'F';
-            abo.DateNaissance = dtpNaissance.Value.Date;
-            abo.NoCivique = (int)nudNoCivique.Value;
-            abo.Rue = txtRue.Text.Trim();
-            abo.Ville = txtVille.Text.Trim();
-            abo.IdProvince = (string)cboProvince.SelectedValue;
-            abo.CodePostal = mtbCodePostal.Text.ToUpper();
-            abo.Telephone = mtbTelephone.Text;
-            abo.Cellulaire = mtbCellulaire.Text.Length == 0 ? null : mtbCellulaire.Text;
-            abo.Courriel = txtCourriel.Text.Trim();
-            abo.NoTypeAbonnement = typeNo;
-            abo.Remarque = NullSiVide(txtRemarque.Text);
-            db.Abonnements.InsertOnSubmit(abo);
+            db.Connection.Open();
 
-            // Conjoint
-            if (typeNo >= 3)
+            using (db.Transaction = db.Connection.BeginTransaction())
             {
-                char sexeC = cboCSexe.SelectedIndex == 0 ? 'H' : 'F';
-                Dependants conjoint = new Dependants();
-                conjoint.Id = prefixe + sexeC + "0";
-                conjoint.Nom = txtCNom.Text.Trim();
-                conjoint.Prenom = txtCPrenom.Text.Trim();
-                conjoint.Sexe = sexeC;
-                conjoint.DateNaissance = dtpCNaissance.Value.Date;
-                conjoint.IdAbonnement = idAbo;
-                conjoint.Remarque = NullSiVide(txtCRemarque.Text);
-                db.Dependants.InsertOnSubmit(conjoint);
-            }
-
-            // Enfants
-            if (typeNo >= 4)
-            {
-                for (int i = 0; i < dgvEnfants.Rows.Count; i++)
+                try
                 {
-                    DataGridViewRow r = dgvEnfants.Rows[i];
-                    DateTime naissance;
-                    TryDate(r.Cells["colENaissance"].Value, out naissance);
+                    // abonne principal
+                    Abonnements abo = new Abonnements();
+                    abo.Id = idAbo;
+                    abo.DateAbonnement = DateTime.Today;
+                    abo.Nom = nom;
+                    abo.Prenom = txtPrenom.Text.Trim();
+                    abo.Sexe = cboSexe.SelectedIndex == 0 ? 'H' : 'F';
+                    abo.DateNaissance = dtpNaissance.Value.Date;
+                    abo.NoCivique = (int)nudNoCivique.Value;
+                    abo.Rue = txtRue.Text.Trim();
+                    abo.Ville = txtVille.Text.Trim();
+                    abo.IdProvince = (string)cboProvince.SelectedValue;
+                    abo.CodePostal = mtbCodePostal.Text.ToUpper();
+                    abo.Telephone = mtbTelephone.Text;
+                    abo.Cellulaire = mtbCellulaire.Text.Length == 0 ? null : mtbCellulaire.Text;
+                    abo.Courriel = txtCourriel.Text.Trim();
+                    abo.NoTypeAbonnement = typeNo;
+                    abo.Remarque = NullSiVide(txtRemarque.Text);
 
-                    Dependants enfant = new Dependants();
-                    enfant.Id = prefixe + "E" + (i + 1);
-                    enfant.Nom = Texte(r.Cells["colENom"].Value);
-                    enfant.Prenom = Texte(r.Cells["colEPrenom"].Value);
-                    enfant.Sexe = Texte(r.Cells["colESexe"].Value) == "Homme" ? 'H' : 'F';
-                    enfant.DateNaissance = naissance.Date;
-                    enfant.IdAbonnement = idAbo;
-                    enfant.Remarque = NullSiVide(Texte(r.Cells["colERemarque"].Value));
-                    db.Dependants.InsertOnSubmit(enfant);
+                    db.Abonnements.InsertOnSubmit(abo);
+
+                    // conjoint
+                    if (typeNo >= 3)
+                    {
+                        char sexeC = cboCSexe.SelectedIndex == 0 ? 'H' : 'F';
+
+                        Dependants conjoint = new Dependants();
+                        conjoint.Id = prefixe + sexeC + "0";
+                        conjoint.Nom = txtCNom.Text.Trim();
+                        conjoint.Prenom = txtCPrenom.Text.Trim();
+                        conjoint.Sexe = sexeC;
+                        conjoint.DateNaissance = dtpCNaissance.Value.Date;
+                        conjoint.IdAbonnement = idAbo;
+                        conjoint.Remarque = NullSiVide(txtCRemarque.Text);
+
+                        db.Dependants.InsertOnSubmit(conjoint);
+                    }
+
+                    // enfants
+                    if (typeNo >= 4)
+                    {
+                        for (int i = 0; i < dgvEnfants.Rows.Count; i++)
+                        {
+                            DataGridViewRow r = dgvEnfants.Rows[i];
+
+                            DateTime naissance;
+                            TryDate(r.Cells["colENaissance"].Value, out naissance);
+
+                            Dependants enfant = new Dependants();
+                            enfant.Id = prefixe + "E" + (i + 1);
+                            enfant.Nom = Texte(r.Cells["colENom"].Value);
+                            enfant.Prenom = Texte(r.Cells["colEPrenom"].Value);
+                            enfant.Sexe = Texte(r.Cells["colESexe"].Value) == "Homme" ? 'H' : 'F';
+                            enfant.DateNaissance = naissance.Date;
+                            enfant.IdAbonnement = idAbo;
+                            enfant.Remarque = NullSiVide(Texte(r.Cells["colERemarque"].Value));
+
+                            db.Dependants.InsertOnSubmit(enfant);
+                        }
+                    }
+
+                    db.SubmitChanges();
+
+                    db.Transaction.Commit();
+
+                    return idAbo;
+                }
+                catch
+                {
+                    db.Transaction.Rollback();
+                    throw;
                 }
             }
-
-            // une seule transaction pour tous les ajouts
-            db.SubmitChanges();
-            return idAbo;
         }
+
+
 
         private void btnEnregistrer_Click(object sender, EventArgs e)
         {
