@@ -27,7 +27,6 @@ namespace GolfClubs
             btnDepense.Visible = Session.PeutInscrireDepense;
             btnRapports.Visible = Session.PeutVoirRapportsStats;
             btnStatistiques.Visible = Session.PeutVoirRapportsStats;
-            // Déconnexion et Quitter : toujours visibles
         }
 
         private static string DescriptionType(int type)
@@ -84,7 +83,7 @@ namespace GolfClubs
 
         private void btnRapports_Click(object sender, EventArgs e)
         {
-            // new FrmRapports().ShowDialog();
+            new FrmRapports().ShowDialog();
         }
 
         private void btnStatistiques_Click(object sender, EventArgs e)
@@ -94,7 +93,7 @@ namespace GolfClubs
 
         
 
-        // ---------- Déconnexion et sortie (accessibles à tous) ----------
+        // Deconnexion et Quitter, accessible pour tous
 
         private void btnDeconnexion_Click(object sender, EventArgs e)
         {

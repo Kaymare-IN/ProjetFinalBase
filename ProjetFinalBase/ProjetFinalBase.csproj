@@ -102,6 +102,12 @@
     <Compile Include="FrmPrincipal.Designer.cs">
       <DependentUpon>FrmPrincipal.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmRapports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmRapports.Designer.cs">
+      <DependentUpon>FrmRapports.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmReabonnement.cs">
       <SubType>Form</SubType>
     </Compile>
