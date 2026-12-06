@@ -28,7 +28,7 @@ namespace GolfClubs
         {
             try
             {
-                // Le DataContext lit la base de donnee et creer les identites
+                // le DataContext lit la base et creer les identites
                 db = new GolfDataContext();
 
                 dgvTerrainDetail.DataSource = null;
@@ -107,7 +107,6 @@ namespace GolfClubs
         }
 
         // detail : les parties du groupes selectionee
-
         private void dgvTerrain_SelectionChanged(object sender, EventArgs e)
         {
             if (db == null || dgvTerrain.CurrentRow == null)
