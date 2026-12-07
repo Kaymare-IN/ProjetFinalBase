@@ -11,9 +11,6 @@ namespace GolfClubs
 {
     public partial class FrmMiseAJourAbonnes : Form
     {
-        // IMPORTANT : contrairement à FrmEmployeAjout, le DataContext n'est PAS dans un using.
-        // Il doit vivre aussi longtemps que le formulaire, car c'est lui qui suit (track)
-        // toutes les modifications faites directement dans les DataGridView.
         private GolfDataContext db;
 
         private class SexeItem
@@ -26,12 +23,11 @@ namespace GolfClubs
         {
             InitializeComponent();
 
-            // Tous les événements sont branchés ici : ne pas les rebrancher dans le concepteur.
             Load += FrmMiseAJourAbonnes_Load;
             FormClosing += FrmMiseAJourAbonnes_FormClosing;
             btnEnregistrer.Click += btnEnregistrer_Click;
             btnFermer.Click += (s, e) => Close();
-            btnFermer.CausesValidation = false; // pouvoir fermer même si une cellule est invalide
+            btnFermer.CausesValidation = false; 
 
             foreach (DataGridView dgv in new[] { dvgAbonnes, dvgDependants })
             {
@@ -42,7 +38,6 @@ namespace GolfClubs
             }
         }
 
-        // ------------------------------------------------------------------ Chargement
 
         private void FrmMiseAJourAbonnes_Load(object sender, EventArgs e)
         {
@@ -52,9 +47,7 @@ namespace GolfClubs
                 ConfigurerGrilleAbonnes();
                 ConfigurerGrilleDependants();
 
-                // Liaison de données : des ENTITÉS (pas un select new {...}) => modifiables et suivies.
                 bsAbonnes.DataSource = db.Abonnements.OrderBy(a => a.Id);
-                // Maître-détail : la propriété d'association "Dependants" générée par le .dbml.
                 bsDependants.DataSource = bsAbonnes;
                 bsDependants.DataMember = "Dependants";
 
@@ -100,21 +93,15 @@ namespace GolfClubs
                 ValueMember = valeur,
                 DisplayMember = affichage,
                 ReadOnly = lectureSeule,
-                DisplayStyle = lectureSeule ? DataGridViewComboBoxDisplayStyle.Nothing
-                                            : DataGridViewComboBoxDisplayStyle.DropDownButton
+                DisplayStyle = lectureSeule ? DataGridViewComboBoxDisplayStyle.Nothing: DataGridViewComboBoxDisplayStyle.DropDownButton
             };
         }
 
-        // Colonnes créées à la main (AutoGenerateColumns = false) :
-        //  - on contrôle l'ordre, les en-têtes et les colonnes en lecture seule;
-        //  - on évite les colonnes d'association (Provinces, TypesAbonnement...) qu'ajouterait la génération
-        //    automatique. Lire ces associations dans la grille, puis changer IdProvince, provoque une
-        //    ForeignKeyReferenceAlreadyHasValueException.
         private void ConfigurerGrilleAbonnes()
         {
             dvgAbonnes.AutoGenerateColumns = false;
-            dvgAbonnes.AllowUserToAddRows = false;     // pas d'ajout ici
-            dvgAbonnes.AllowUserToDeleteRows = false;  // on ne peut pas supprimer un abonné
+            dvgAbonnes.AllowUserToAddRows = false;   
+            dvgAbonnes.AllowUserToDeleteRows = false;  
             dvgAbonnes.MultiSelect = false;
             dvgAbonnes.Columns.Clear();
             dvgAbonnes.Columns.AddRange(
@@ -132,8 +119,7 @@ namespace GolfClubs
                 Texte("Telephone", "Téléphone"),
                 Texte("Cellulaire", "Cellulaire"),
                 Texte("Courriel", "Courriel"),
-                Combo("NoTypeAbonnement", "Type d'abonnement",
-                      db.TypesAbonnement.OrderBy(t => t.No).ToList(), "No", "Description", true),
+                Combo("NoTypeAbonnement", "Type d'abonnement", db.TypesAbonnement.OrderBy(t => t.No).ToList(), "No", "Description", true),
                 Texte("Remarque", "Remarque"));
 
             dvgAbonnes.Columns["DateAbonnement"].DefaultCellStyle.Format = "yyyy-MM-dd";
@@ -150,7 +136,7 @@ namespace GolfClubs
             dvgDependants.Columns.AddRange(
                 Texte("Id", "Id", true),
                 Texte("IdAbonnement", "Id abonnement", true),
-                Texte("Nom", "Nom"),                       // le dépendant PEUT changer de nom
+                Texte("Nom", "Nom"),                    
                 Texte("Prenom", "Prénom"),
                 Combo("Sexe", "Sexe", ListeSexes(), "Code", "Texte"),
                 Texte("DateNaissance", "Date de naissance", true),
@@ -160,14 +146,12 @@ namespace GolfClubs
             dvgDependants.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
         }
 
-        // ------------------------------------------------------------------ Affichage / saisie dans la grille
 
         private static string NomColonne(object sender, int index)
         {
             return ((DataGridView)sender).Columns[index].Name;
         }
 
-        // BD -> écran : 5142362946 devient (514)236-2946, H1H1H1 devient H1H 1H1
         private void Grille_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             string valeur = e.Value as string;
@@ -186,7 +170,6 @@ namespace GolfClubs
             }
         }
 
-        // Écran -> BD : on retire le formatage avant que la valeur aille dans l'entité
         private void Grille_CellParsing(object sender, DataGridViewCellParsingEventArgs e)
         {
             if (!(e.Value is string)) return;
@@ -200,13 +183,13 @@ namespace GolfClubs
                     break;
                 case "Cellulaire":
                     string cell = Regex.Replace(texte, @"\D", "");
-                    e.Value = cell.Length == 0 ? null : cell;        // champ nullable
+                    e.Value = cell.Length == 0 ? null : cell;        
                     break;
                 case "CodePostal":
                     e.Value = Regex.Replace(texte, @"\s", "").ToUpperInvariant();
                     break;
                 case "Remarque":
-                    e.Value = texte.Length == 0 ? null : texte;      // champ nullable
+                    e.Value = texte.Length == 0 ? null : texte;     
                     break;
                 case "Nom":
                 case "Prenom":
@@ -216,12 +199,11 @@ namespace GolfClubs
                     e.Value = texte;
                     break;
                 default:
-                    return; // laisser la conversion normale (ex. NoCivique -> int)
+                    return; 
             }
             e.ParsingApplied = true;
         }
 
-        // Validation au moment de quitter une cellule (CellValidating a lieu AVANT CellParsing)
         private void Grille_CellValidating(object sender, DataGridViewCellValidatingEventArgs e)
         {
             DataGridView dgv = (DataGridView)sender;
@@ -230,8 +212,12 @@ namespace GolfClubs
             string erreur = ValiderCellule(dgv.Columns[e.ColumnIndex].Name,
                                            Convert.ToString(e.FormattedValue).Trim());
             dgv.Rows[e.RowIndex].Cells[e.ColumnIndex].ErrorText = erreur ?? "";
-            lblMessage.Text = erreur ?? "";
-            if (erreur != null) e.Cancel = true; // l'utilisateur reste dans la cellule (Échap pour annuler)
+
+            if (erreur != null)
+            {
+                e.Cancel = true; 
+                MessageBox.Show(erreur, "Donnée invalide", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private static string ValiderCellule(string colonne, string texte)
@@ -263,34 +249,30 @@ namespace GolfClubs
             return null;
         }
 
-        private void Grille_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        private void Grille_DataError(object sender, DataGridViewDataErrorEventArgs err)
         {
-            lblMessage.Text = "Valeur invalide : " + e.Exception.Message;
-            e.ThrowException = false;
-            e.Cancel = true;
+            err.ThrowException = false;
+            err.Cancel = true;
+            MessageBox.Show("Valeur invalide : " + err.Exception.Message, "Donnée invalide",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
-        // ------------------------------------------------------------------ Enregistrement
 
         private void btnEnregistrer_Click(object sender, EventArgs e)
         {
-            // 1. Terminer l'édition en cours (sinon la dernière cellule tapée n'est pas dans l'entité)
-            if (!dvgAbonnes.EndEdit() || !dvgDependants.EndEdit()) return; // une cellule est invalide
+            if (!dvgAbonnes.EndEdit() || !dvgDependants.EndEdit()) return; 
             bsAbonnes.EndEdit();
             bsDependants.EndEdit();
 
-            // 2. Y a-t-il quelque chose à enregistrer ? Le DataContext le sait.
             if (db.GetChangeSet().Updates.Count == 0)
             {
                 MessageBox.Show("Aucune modification à enregistrer.");
                 return;
             }
 
-            // 3. Enregistrer, dans une seule transaction
             try
             {
                 Sauvegarder();
-                lblMessage.Text = "";
                 MessageBox.Show("Modifications enregistrées avec succès.", "Succès",
                                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -305,8 +287,6 @@ namespace GolfClubs
             }
         }
 
-        // SubmitChanges utilise déjà une transaction implicite; on la rend explicite ici
-        // pour montrer clairement que TOUTES les modifications sont dans la même transaction.
         private void Sauvegarder()
         {
             db.Connection.Open();
@@ -315,9 +295,9 @@ namespace GolfClubs
                 using (var transaction = db.Connection.BeginTransaction())
                 {
                     db.Transaction = transaction;
-                    db.SubmitChanges(ConflictMode.ContinueOnConflict); // détecter TOUS les conflits
+                    db.SubmitChanges(ConflictMode.ContinueOnConflict); 
                     transaction.Commit();
-                } // si une exception survient avant Commit, le Dispose fait un Rollback
+                } 
             }
             finally
             {
@@ -326,8 +306,6 @@ namespace GolfClubs
             }
         }
 
-        // Conflit d'accès : quelqu'un a modifié les mêmes lignes depuis qu'on les a chargées.
-        // LINQ to SQL le détecte en comparant les valeurs originales (UpdateCheck) dans le WHERE de l'UPDATE.
         private void GererConflits()
         {
             DialogResult choix = MessageBox.Show(
@@ -365,13 +343,11 @@ namespace GolfClubs
             bsDependants.ResetBindings(false);
         }
 
-        // ------------------------------------------------------------------ Fermeture
 
         private void FrmMiseAJourAbonnes_FormClosing(object sender, FormClosingEventArgs e)
         {
             if (db == null) return;
 
-            // Une cellule invalide bloque la fermeture : on annule l'édition en cours.
             dvgAbonnes.CancelEdit();
             dvgDependants.CancelEdit();
             e.Cancel = false;

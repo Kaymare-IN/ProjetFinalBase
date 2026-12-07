@@ -60,16 +60,16 @@
             // 
             this.splitContainer1.Panel1.Controls.Add(this.lblMessage);
             this.splitContainer1.Panel1.Controls.Add(this.label1);
+            this.splitContainer1.Panel1.Controls.Add(this.label2);
             this.splitContainer1.Panel1.Controls.Add(this.dvgAbonnes);
             // 
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.btnFermer);
             this.splitContainer1.Panel2.Controls.Add(this.btnEnregistrer);
-            this.splitContainer1.Panel2.Controls.Add(this.label2);
             this.splitContainer1.Panel2.Controls.Add(this.dvgDependants);
-            this.splitContainer1.Size = new System.Drawing.Size(836, 510);
-            this.splitContainer1.SplitterDistance = 301;
+            this.splitContainer1.Size = new System.Drawing.Size(921, 621);
+            this.splitContainer1.SplitterDistance = 366;
             this.splitContainer1.TabIndex = 0;
             // 
             // lblMessage
@@ -83,7 +83,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(319, 9);
+            this.label1.Location = new System.Drawing.Point(384, 9);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(100, 13);
             this.label1.TabIndex = 1;
@@ -92,34 +92,34 @@
             // dvgAbonnes
             // 
             this.dvgAbonnes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dvgAbonnes.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dvgAbonnes.Location = new System.Drawing.Point(0, 0);
+            this.dvgAbonnes.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.dvgAbonnes.Location = new System.Drawing.Point(0, 25);
             this.dvgAbonnes.Name = "dvgAbonnes";
-            this.dvgAbonnes.Size = new System.Drawing.Size(836, 301);
+            this.dvgAbonnes.Size = new System.Drawing.Size(921, 341);
             this.dvgAbonnes.TabIndex = 0;
             // 
             // btnFermer
             // 
-            this.btnFermer.Location = new System.Drawing.Point(409, 181);
+            this.btnFermer.Location = new System.Drawing.Point(453, 211);
             this.btnFermer.Name = "btnFermer";
-            this.btnFermer.Size = new System.Drawing.Size(75, 23);
+            this.btnFermer.Size = new System.Drawing.Size(96, 23);
             this.btnFermer.TabIndex = 4;
-            this.btnFermer.Text = "button1";
+            this.btnFermer.Text = "Fermer";
             this.btnFermer.UseVisualStyleBackColor = true;
             // 
             // btnEnregistrer
             // 
-            this.btnEnregistrer.Location = new System.Drawing.Point(285, 181);
+            this.btnEnregistrer.Location = new System.Drawing.Point(307, 211);
             this.btnEnregistrer.Name = "btnEnregistrer";
             this.btnEnregistrer.Size = new System.Drawing.Size(75, 23);
             this.btnEnregistrer.TabIndex = 3;
-            this.btnEnregistrer.Text = "button1";
+            this.btnEnregistrer.Text = "Enregistrer";
             this.btnEnregistrer.UseVisualStyleBackColor = true;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(304, 0);
+            this.label2.Location = new System.Drawing.Point(328, 354);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(180, 13);
             this.label2.TabIndex = 2;
@@ -128,24 +128,23 @@
             // dvgDependants
             // 
             this.dvgDependants.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dvgDependants.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dvgDependants.Dock = System.Windows.Forms.DockStyle.Top;
             this.dvgDependants.Location = new System.Drawing.Point(0, 0);
             this.dvgDependants.Name = "dvgDependants";
-            this.dvgDependants.Size = new System.Drawing.Size(836, 205);
+            this.dvgDependants.Size = new System.Drawing.Size(921, 205);
             this.dvgDependants.TabIndex = 0;
             // 
             // FrmMiseAJourAbonnes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(836, 510);
+            this.ClientSize = new System.Drawing.Size(921, 621);
             this.Controls.Add(this.splitContainer1);
             this.Name = "FrmMiseAJourAbonnes";
-            this.Text = "FrmMiseAJourAbonnes";
+            this.Text = "Mise à jour des abonnés";
             this.splitContainer1.Panel1.ResumeLayout(false);
             this.splitContainer1.Panel1.PerformLayout();
             this.splitContainer1.Panel2.ResumeLayout(false);
-            this.splitContainer1.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dvgAbonnes)).EndInit();

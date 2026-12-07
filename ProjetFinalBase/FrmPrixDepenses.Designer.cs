@@ -52,16 +52,16 @@
             this.btnEnregistrer.Name = "btnEnregistrer";
             this.btnEnregistrer.Size = new System.Drawing.Size(102, 44);
             this.btnEnregistrer.TabIndex = 1;
-            this.btnEnregistrer.Text = "button1";
+            this.btnEnregistrer.Text = "Enregistrer";
             this.btnEnregistrer.UseVisualStyleBackColor = true;
             // 
             // btnFermer
             // 
-            this.btnFermer.Location = new System.Drawing.Point(413, 400);
+            this.btnFermer.Location = new System.Drawing.Point(413, 394);
             this.btnFermer.Name = "btnFermer";
-            this.btnFermer.Size = new System.Drawing.Size(107, 33);
+            this.btnFermer.Size = new System.Drawing.Size(135, 44);
             this.btnFermer.TabIndex = 2;
-            this.btnFermer.Text = "button1";
+            this.btnFermer.Text = "Fermer";
             this.btnFermer.UseVisualStyleBackColor = true;
             // 
             // lblInfo
@@ -82,7 +82,7 @@
             this.Controls.Add(this.btnEnregistrer);
             this.Controls.Add(this.dgvPrix);
             this.Name = "FrmPrixDepenses";
-            this.Text = "FrmPrixDepenses";
+            this.Text = "Prix Dépenses";
             ((System.ComponentModel.ISupportInitialize)(this.dgvPrix)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bsPrix)).EndInit();
             this.ResumeLayout(false);

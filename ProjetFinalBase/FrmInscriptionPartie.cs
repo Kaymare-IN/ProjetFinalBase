@@ -84,7 +84,6 @@ namespace GolfClubs
 
             using (GolfDataContext db = new GolfDataContext())
             {
-                // l'abonnement existe?
                 var abonnement = db.Abonnements
                     .FirstOrDefault(a => a.Id == idAbonnement);
 
