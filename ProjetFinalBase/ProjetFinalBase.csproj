@@ -126,6 +126,12 @@
     <Compile Include="FrmReabonnement.Designer.cs">
       <DependentUpon>FrmReabonnement.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmStatistiques.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmStatistiques.Designer.cs">
+      <DependentUpon>FrmStatistiques.cs</DependentUpon>
+    </Compile>
     <Compile Include="Golf.cs">
       <DependentUpon>Golf.dbml</DependentUpon>
     </Compile>

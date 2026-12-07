@@ -88,7 +88,7 @@ namespace GolfClubs
 
         private void btnStatistiques_Click(object sender, EventArgs e)
         {
-            // new FrmStatistiques().ShowDialog();
+             new FrmStatistiques().ShowDialog();
         }
 
         
