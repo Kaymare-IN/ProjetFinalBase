@@ -96,11 +96,23 @@
     <Compile Include="FrmInscriptionPartie.Designer.cs">
       <DependentUpon>FrmInscriptionPartie.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmMiseAJourAbonnes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmMiseAJourAbonnes.Designer.cs">
+      <DependentUpon>FrmMiseAJourAbonnes.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmPrincipal.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmPrincipal.Designer.cs">
       <DependentUpon>FrmPrincipal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmPrixDepenses.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmPrixDepenses.Designer.cs">
+      <DependentUpon>FrmPrixDepenses.cs</DependentUpon>
     </Compile>
     <Compile Include="FrmRapports.cs">
       <SubType>Form</SubType>
@@ -127,6 +139,12 @@
     <Compile Include="Session.cs" />
     <EmbeddedResource Include="FrmConnexion.resx">
       <DependentUpon>FrmConnexion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMiseAJourAbonnes.resx">
+      <DependentUpon>FrmMiseAJourAbonnes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPrixDepenses.resx">
+      <DependentUpon>FrmPrixDepenses.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

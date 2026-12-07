@@ -63,12 +63,12 @@ namespace GolfClubs
 
         private void btnMiseAJour_Click(object sender, EventArgs e)
         {
-            // new FrmMiseAJourAbonnes().ShowDialog();
+           new FrmMiseAJourAbonnes().ShowDialog();
         }
 
         private void btnPrix_Click(object sender, EventArgs e)
         {
-            // new FrmPrix().ShowDialog();
+           new FrmPrixDepenses().ShowDialog();
         }
 
         private void btnPartie_Click(object sender, EventArgs e)
