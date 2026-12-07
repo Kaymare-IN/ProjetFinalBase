@@ -11,8 +11,6 @@ namespace GolfClubs
 {
     public partial class FrmPrixDepenses : Form
     {
-        // Ligne affichée dans la grille. Classe ordinaire, NON suivie par le DataContext :
-        // modifier la grille ne modifie donc PAS les prix des années précédentes.
         public class LignePrix
         {
             public int NoTypeAbonnement { get; set; }
@@ -29,7 +27,6 @@ namespace GolfClubs
         {
             InitializeComponent();
 
-            // Tous les événements sont branchés ici : ne pas les rebrancher dans le concepteur.
             Load += FrmPrixDepenses_Load;
             btnEnregistrer.Click += btnEnregistrer_Click;
             btnFermer.Click += (s, e) => Close();
@@ -38,7 +35,6 @@ namespace GolfClubs
             dgvPrix.DataError += (s, e) => { e.ThrowException = false; e.Cancel = true; };
         }
 
-        // ------------------------------------------------------------------ Chargement
 
         private void FrmPrixDepenses_Load(object sender, EventArgs e)
         {
@@ -72,7 +68,6 @@ namespace GolfClubs
             dgvPrix.Columns.Add(new DataGridViewTextBoxColumn
             { Name = "DepensesObligatoires", DataPropertyName = "DepensesObligatoires", HeaderText = "Dépenses obligatoires ($)" });
 
-            // N2 et non C2 : avec C2, le « $ » affiché empêcherait la conversion en decimal.
             dgvPrix.Columns["Prix"].DefaultCellStyle.Format = "N2";
             dgvPrix.Columns["DepensesObligatoires"].DefaultCellStyle.Format = "N2";
             dgvPrix.Columns["Prix"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -87,9 +82,8 @@ namespace GolfClubs
             using (GolfDataContext db = Session.NouveauContexte())
             {
                 var types = db.TypesAbonnement.OrderBy(t => t.No).ToList();
-                var prix = db.PrixDepensesAbonnements.ToList();   // petites tables : on charge tout
+                var prix = db.PrixDepensesAbonnements.ToList();  
 
-                // Pour chaque type : la ligne de prix la plus récente = les prix courants
                 lignes = new BindingList<LignePrix>(types.Select(t =>
                 {
                     var dernier = prix.Where(p => p.NoTypeAbonnement == t.No)
@@ -111,7 +105,6 @@ namespace GolfClubs
             bsPrix.DataSource = lignes;
             dgvPrix.DataSource = bsPrix;
 
-            // Une fois par année seulement
             dgvPrix.Columns["Prix"].ReadOnly = dejaModifieCetteAnnee;
             dgvPrix.Columns["DepensesObligatoires"].ReadOnly = dejaModifieCetteAnnee;
             btnEnregistrer.Enabled = !dejaModifieCetteAnnee;
@@ -122,7 +115,6 @@ namespace GolfClubs
                   "Les nouveaux montants s'appliqueront à l'année " + annee + ".";
         }
 
-        // ------------------------------------------------------------------ Validation
 
         private void dgvPrix_CellValidating(object sender, DataGridViewCellValidatingEventArgs e)
         {
@@ -143,11 +135,10 @@ namespace GolfClubs
             if (erreur != null) e.Cancel = true;
         }
 
-        // ------------------------------------------------------------------ Enregistrement
 
         private void btnEnregistrer_Click(object sender, EventArgs e)
         {
-            if (!dgvPrix.EndEdit()) return;  // une cellule est invalide
+            if (!dgvPrix.EndEdit()) return; 
             bsPrix.EndEdit();
 
             if (MessageBox.Show("Enregistrer ces prix et dépenses pour " + annee + " ?\n" +
@@ -159,7 +150,6 @@ namespace GolfClubs
             {
                 using (GolfDataContext db = Session.NouveauContexte())
                 {
-                    // Revérifier : un autre utilisateur a peut-être enregistré depuis l'ouverture du formulaire
                     if (db.PrixDepensesAbonnements.Any(p => p.Annee == annee))
                     {
                         MessageBox.Show("Conflit d'accès : un autre utilisateur a déjà enregistré les prix de " + annee + ".");
@@ -167,8 +157,6 @@ namespace GolfClubs
                         return;
                     }
 
-                    // TOUS les types (modifiés ou non) sont INSÉRÉS pour l'année courante.
-                    // On ne fait jamais d'UPDATE : les prix des années passées restent intacts.
                     foreach (LignePrix l in lignes)
                     {
                         db.PrixDepensesAbonnements.InsertOnSubmit(new PrixDepensesAbonnements
@@ -181,7 +169,6 @@ namespace GolfClubs
                         });
                     }
 
-                    // Les 6 INSERT dans une seule transaction : tout ou rien
                     db.Connection.Open();
                     using (var transaction = db.Connection.BeginTransaction())
                     {
@@ -197,8 +184,6 @@ namespace GolfClubs
             }
             catch (SqlException ex) when (ex.Number == 2627)
             {
-                // Clé primaire (NoTypeAbonnement, Annee) déjà existante : quelqu'un a enregistré
-                // entre notre vérification et notre INSERT. La transaction a été annulée.
                 MessageBox.Show("Conflit d'accès : un autre utilisateur vient d'enregistrer les prix de " + annee +
                                 ".\nAucune modification n'a été enregistrée.");
                 ChargerDonnees();
