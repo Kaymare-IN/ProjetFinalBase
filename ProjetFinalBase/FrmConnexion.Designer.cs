@@ -85,7 +85,7 @@
             this.txtMdp.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMdp.Location = new System.Drawing.Point(521, 167);
             this.txtMdp.Name = "txtMdp";
-            this.txtMdp.Size = new System.Drawing.Size(210, 32);
+            this.txtMdp.Size = new System.Drawing.Size(210, 29);
             this.txtMdp.TabIndex = 4;
             this.txtMdp.UseSystemPasswordChar = true;
             // 
@@ -132,6 +132,7 @@
             this.Text = "Gestion de clubs de golf - Connexion";
             ((System.ComponentModel.ISupportInitialize)(this.nudNo)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 

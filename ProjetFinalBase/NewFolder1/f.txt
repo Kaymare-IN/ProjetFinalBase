@@ -1,0 +1,82 @@
+﻿<college>
+  <departement no="1">
+    <nom>Informatique</nom>
+    <enseignant>
+      <prenom>Marie</prenom>
+      <nom>Tremblay</nom>
+      <anciennete>12</anciennete>
+    </enseignant>
+  </departement>
+</college>
+
+
+
+
+
+
+
+private void FrmListeEnseignants_Load(object sender, EventArgs e)
+{
+    XDocument doc = XDocument.Load("college.xml");
+
+    var deps = from d in doc.Descendants("departement")
+               orderby (string)d.Element("nom")
+               select new
+               {
+                   NomDep = (string)d.Element("nom"),
+                   Profs = from p in d.Elements("enseignant")
+                           select new
+                           {
+                               Prenom = (string)p.Element("prenom"),
+                               Nom = (string)p.Element("nom"),
+                               Anciennete = (int)p.Element("anciennete")
+                           }
+               };
+
+    rtbEnseignants.Clear();
+    foreach (var d in deps)
+    {
+        rtbEnseignants.AppendText($"Département : {d.NomDep}\n");
+        foreach (var p in d.Profs)
+            rtbEnseignants.AppendText($"   {p.Prenom} {p.Nom} - {p.Anciennete} an(s)\n");
+        rtbEnseignants.AppendText("\n");
+    }
+}
+
+
+
+
+XDocument doc;
+
+private void FrmModifierNomDeprt_Load(object sender, EventArgs e)
+{
+    doc = XDocument.Load("college.xml");
+    cboDepartements.DropDownStyle = ComboBoxStyle.DropDownList;
+    cboDepartements.DataSource = doc.Descendants("departement")
+                                    .Select(d => (string)d.Element("nom"))
+                                    .ToList();
+}
+
+private void cboDepartements_SelectedIndexChanged(object sender, EventArgs e)
+{
+    txtNom.Text = cboDepartements.SelectedItem?.ToString();
+}
+
+private void btnModifier_Click(object sender, EventArgs e)
+{
+    try
+    {
+        XElement dep = doc.Descendants("departement")
+                          .First(d => (string)d.Element("nom") == cboDepartements.SelectedItem.ToString());
+
+        dep.Element("nom").Value = txtNom.Text;   // change the name in memory
+
+        doc.Save("collegeModifierV1.xml");        // new file; the original stays unchanged
+        MessageBox.Show("Nom du département modifié avec succès.");
+        this.Close();
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show("Erreur : " + ex.Message);
+    }
+}
